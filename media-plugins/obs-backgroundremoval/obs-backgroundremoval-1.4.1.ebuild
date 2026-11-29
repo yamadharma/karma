@@ -19,7 +19,7 @@ RDEPEND="
 	media-libs/opencv
 	net-misc/curl
 	dev-qt/qtbase:6[widgets]
-	sci-libs/onnxruntime
+	|| ( sci-libs/onnxruntime-bin sci-libs/onnxruntime )
 "
 DEPEND="${RDEPEND}"
 
