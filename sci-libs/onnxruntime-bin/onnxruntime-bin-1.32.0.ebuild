@@ -9,6 +9,7 @@ HOMEPAGE="https://onnxruntime.ai/"
 SRC_URI="
 	https://github.com/microsoft/onnxruntime/releases/download/v${PV}/onnxruntime-linux-x64-${PV}.tgz
 	https://registry.npmmirror.com/-/binary/onnxruntime/v${PV}/onnxruntime-linux-x64-${PV}.tgz
+	https://sourceforge.net/projects/onnx-runtime.mirror/files/v${PV}/onnxruntime-linux-x64-${PV}.tgz
 "
 
 LICENSE="MIT"
