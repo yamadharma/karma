@@ -45,6 +45,8 @@ src_compile() {
 	local myfeatures=()
 	use tpm && myfeatures+=( "tpm" )
 
+	myfeatures+=( "experimental-ml-dsa" )
+
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
 	export LIBGIT2_SYS_USE_PKG_CONFIG=1
