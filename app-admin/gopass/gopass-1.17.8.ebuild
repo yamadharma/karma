@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit go-module optfeature
+inherit go-module optfeature systemd
 
 DESCRIPTION="a simple but powerful password manager for the terminal"
 HOMEPAGE="https://www.gopass.pw/"
@@ -17,6 +17,8 @@ LICENSE+=" Apache-2.0 BSD BSD-2 CC0-1.0 ISC MIT MPL-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
+IUSE="+secret-service"
+
 RDEPEND="
 	app-alternatives/gpg
 	dev-vcs/git
@@ -24,6 +26,7 @@ RDEPEND="
 BDEPEND="
 	>=dev-lang/go-1.24.1
 	sys-apps/which
+	secret-service? ( sys-apps/dbus )
 "
 
 RESTRICT="network-sandbox"
@@ -44,6 +47,12 @@ src_prepare() {
 	sed -e 's/TestEnvVarsInDocs/_&/' -i internal/config/docs_test.go || die
 	# Flaky test (bug #891219)
 	sed -e 's/TestSet/_&/' -i internal/store/leaf/write_test.go || die
+
+	if use secret-service; then
+		sed -i "s|@GOPASS@|${EPREFIX}/usr/bin/gopass|" \
+			contrib/secret-service/org.freedesktop.secrets.service \
+			contrib/secret-service/gopass-secret-service.service || die
+	fi
 }
 
 src_test() {
@@ -57,6 +66,18 @@ src_test() {
 src_install() {
 	emake install DESTDIR="${ED}/usr"
 	einstalldocs
+
+	if use secret-service; then
+		# systemd user unit
+		systemd_douserunit contrib/secret-service/gopass-secret-service.service
+
+		# D-Bus session activation
+		# insinto /usr/share/dbus-1/services
+		# doins contrib/secret-service/org.freedesktop.secrets.service
+
+		insinto /usr/share/doc/${PF}/examples
+		doins contrib/secret-service/org.freedesktop.secrets.service
+	fi
 }
 
 pkg_postinst() {
