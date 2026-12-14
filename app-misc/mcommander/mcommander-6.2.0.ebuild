@@ -34,36 +34,45 @@ RDEPEND="${COMMON_DEPEND}"
 DEPEND="${COMMON_DEPEND}"
 BDEPEND="
 	sys-devel/gettext
+	dev-util/meson
 	virtual/pkgconfig
 "
 
 src_configure() {
-	local myconf=(
-		--disable-static
-		--with-screen="$(usex slang slang ncurses)"
-		--with-panel-plugins-dir="/usr/$(get_libdir)/mcommander/panel-plugins"
-		--with-editor-plugins-dir="/usr/$(get_libdir)/mcommander/editor-plugins"
-		--enable-mcterm=yes
-		$(use_with gpm gpm-mouse)
-		$(use_enable magic mctree-magic)
-		$(use_enable samba panel-plugin-samba)
-		$(use_enable ftp panel-plugin-ftp)
-		$(use_enable arcmc panel-plugin-arcmc)
-		$(use_enable mongo panel-plugin-mongo)
-		$(use_enable sftp panel-plugin-sftp)
-		$(use_enable shell-link panel-plugin-shell-link)
-		$(use_enable shell-ssh2 shell-ssh2)
+	local meson_opts=(
+		-Dbuildtype=plain
+		-Doptimization=speed
+		-Ddebug=false
+		-Ddefault_library=shared
+		-Dscreen=$(usex slang slang ncurses)
+		-Dpanel_plugins_dir=/usr/$(get_libdir)/mcommander/panel-plugins
+		-Deditor_plugins_dir=/usr/$(get_libdir)/mcommander/editor-plugins
+		-Dmcterm=true
+		$(use_enable gpm gpm_mouse)
+		$(use_enable magic mctree_magic)
+		$(use_enable samba panel_plugin_samba)
+		$(use_enable ftp panel_plugin_ftp)
+		$(use_enable arcmc panel_plugin_arcmc)
+		$(use_enable mongo panel_plugin_mongo)
+		$(use_enable sftp panel_plugin_sftp)
+		$(use_enable shell-link panel_plugin_shell_link)
+		$(use_enable shell-ssh2 shell_ssh2)
 	)
-	econf "${myconf[@]}"
+
+	meson --prefix=/usr "${meson_opts[@]}" build
 }
 
-DOCS=( CHANGELOG.md README.md )
+src_compile() {
+	meson compile -C build
+}
 
 src_install() {
-	emake DESTDIR="${D}" install
+	meson install -C build --destdir="${D}"
 	find "${D}" -name '*.la' -delete || die
 	einstalldocs
 }
+
+DOCS=( CHANGELOG.md README.md )
 
 pkg_postinst() {
 	elog "M-Commander установлен как mcommander (короткий алиас: mc6)."
