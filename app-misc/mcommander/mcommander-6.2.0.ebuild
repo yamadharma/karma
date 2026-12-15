@@ -34,7 +34,7 @@ RDEPEND="${COMMON_DEPEND}"
 DEPEND="${COMMON_DEPEND}"
 BDEPEND="
 	sys-devel/gettext
-	dev-util/meson
+	dev-build/meson
 	virtual/pkgconfig
 "
 
