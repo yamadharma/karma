@@ -31,6 +31,7 @@ CRATES="
 	byteorder@1.5.0
 	cc@1.1.31
 	cfg-if@1.0.0
+	cfg_aliases@0.1.1
 	cfg_aliases@0.2.1
 	clap@4.5.20
 	clap_builder@4.5.20
@@ -40,18 +41,19 @@ CRATES="
 	colorchoice@1.0.3
 	console_error_panic_hook@0.1.7
 	core-foundation-sys@0.8.7
-	core-foundation@0.10.0
+	core-foundation@0.10.1
 	core-foundation@0.9.4
 	core-graphics-types@0.1.3
 	core-graphics-types@0.2.0
 	core-graphics@0.23.2
-	core-graphics@0.24.0
+	core-graphics@0.25.0
 	crc32fast@1.4.2
 	critical-section@1.2.0
 	deranged@0.5.5
+	derive-new@0.6.0
 	dirs-sys@0.4.1
 	dirs@5.0.1
-	either@1.13.0
+	downcast-rs@1.2.1
 	embed-resource@2.5.0
 	encode_unicode@0.3.6
 	endian-type@0.1.2
@@ -59,14 +61,21 @@ CRATES="
 	errno@0.3.10
 	error-code@3.3.1
 	evdev@0.13.1
+	fastrand@2.3.0
 	fdeflate@0.3.7
+	fixedbitset@0.5.7
 	flate2@1.0.35
+	fnv@1.0.7
+	foldhash@0.1.5
 	foreign-types-macros@0.2.3
 	foreign-types-shared@0.3.1
 	foreign-types@0.5.0
 	funty@2.0.0
 	gethostname@0.4.3
 	getrandom@0.2.15
+	getrandom@0.3.4
+	gilrs-core@0.6.8
+	gilrs@0.11.2
 	gimli@0.31.1
 	hash32@0.2.1
 	hashbrown@0.15.0
@@ -76,25 +85,27 @@ CRATES="
 	image@0.25.5
 	indexmap@2.6.0
 	indoc@2.0.5
-	inotify-sys@0.1.5
+	inotify-sys@0.1.8
 	inotify@0.10.2
+	inotify@0.11.5
 	interception-sys@0.1.3
 	is-docker@0.2.0
 	is-terminal@0.4.13
 	is-wsl@0.4.0
 	is_ci@1.2.0
 	is_terminal_polyfill@1.70.1
-	itertools@0.12.1
 	itoa@1.0.11
 	jobserver@0.1.32
 	jpeg-decoder@0.3.1
 	js-sys@0.3.77
 	kanata-interception@0.3.0
 	kanata-keyberon-macros@0.2.0
-	karabiner-driverkit@0.2.0
+	karabiner-driverkit@0.4.0
 	lazy_static@1.5.0
-	libc@0.2.161
+	libc@0.2.189
 	libredox@0.1.3
+	libudev-sys@0.1.4
+	linux-raw-sys@0.12.1
 	linux-raw-sys@0.4.15
 	lock_api@0.4.12
 	log@0.4.22
@@ -110,7 +121,10 @@ CRATES="
 	native-windows-gui@1.0.13
 	nibble_vec@0.1.0
 	nix@0.26.4
+	nix@0.28.0
 	nix@0.29.0
+	nix@0.31.3
+	nom@8.0.0
 	num-conv@0.2.0
 	num-traits@0.2.19
 	num_enum@0.6.1
@@ -119,9 +133,11 @@ CRATES="
 	objc-sys@0.3.5
 	objc2-app-kit@0.2.2
 	objc2-core-data@0.2.2
+	objc2-core-foundation@0.3.2
 	objc2-core-image@0.2.2
 	objc2-encode@4.1.0
 	objc2-foundation@0.2.2
+	objc2-io-kit@0.3.2
 	objc2-metal@0.2.2
 	objc2-quartz-core@0.2.2
 	objc2@0.5.2
@@ -137,13 +153,17 @@ CRATES="
 	parking_lot@0.12.3
 	parking_lot_core@0.9.10
 	pathdiff@0.2.2
-	patricia_tree@0.8.0
+	patricia_tree@0.9.0
+	petgraph@0.8.3
 	pin-utils@0.1.0
+	pkg-config@0.3.34
 	png@0.17.16
 	powerfmt@0.2.0
 	proc-macro-crate@1.3.1
 	proc-macro2@1.0.89
+	quick-xml@0.37.5
 	quote@1.0.37
+	r-efi@5.3.0
 	radium@0.7.0
 	radix_trie@0.2.1
 	redox_syscall@0.5.7
@@ -155,7 +175,9 @@ CRATES="
 	rustc-hash@1.1.0
 	rustc_version@0.4.1
 	rustix@0.38.44
+	rustix@1.1.5
 	rustversion@1.0.22
+	rusty-xinput@1.3.0
 	ryu@1.0.18
 	scopeguard@1.2.0
 	sd-notify@0.4.3
@@ -172,7 +194,7 @@ CRATES="
 	simplelog@0.12.2
 	smallvec@1.13.2
 	smawk@0.3.2
-	spin@0.9.8
+	spin@0.9.9
 	stable_deref_trait@1.2.0
 	strip-ansi-escapes@0.2.0
 	strsim@0.11.1
@@ -181,6 +203,7 @@ CRATES="
 	supports-unicode@2.1.0
 	syn@2.0.85
 	tap@1.0.1
+	tempfile@3.24.0
 	termcolor@1.4.1
 	terminal_size@0.1.17
 	textwrap@0.15.2
@@ -194,20 +217,31 @@ CRATES="
 	toml_datetime@0.6.8
 	toml_edit@0.19.15
 	toml_edit@0.22.22
+	tree_magic_mini@3.2.2
 	unicode-ident@1.0.13
 	unicode-linebreak@0.1.5
 	unicode-width@0.1.14
 	utf8parse@0.2.2
+	uuid@1.26.0
+	vec_map@0.8.2
 	vswhom-sys@0.1.2
 	vswhom@0.1.0
 	vte@0.11.1
 	vte_generate_state_changes@0.1.2
 	wasi@0.11.0+wasi-snapshot-preview1
+	wasip2@1.0.2+wasi-0.2.9
 	wasm-bindgen-backend@0.2.100
 	wasm-bindgen-macro-support@0.2.100
 	wasm-bindgen-macro@0.2.100
 	wasm-bindgen-shared@0.2.100
 	wasm-bindgen@0.2.100
+	wayland-backend@0.3.11
+	wayland-client@0.31.11
+	wayland-protocols-wlr@0.2.0
+	wayland-protocols@0.31.2
+	wayland-scanner@0.31.7
+	wayland-sys@0.31.7
+	web-sys@0.3.77
 	web-time@1.1.0
 	weezl@0.1.8
 	widestring@1.1.0
@@ -240,6 +274,8 @@ CRATES="
 	winnow@0.5.40
 	winnow@0.6.20
 	winreg@0.52.0
+	wit-bindgen@0.51.0
+	wl-clipboard-rs@0.8.2
 	wyz@0.5.1
 	x11rb-protocol@0.13.1
 	x11rb@0.13.1
@@ -256,7 +292,9 @@ SRC_URI="
 
 LICENSE="LGPL-3"
 # Dependent crate licenses
-LICENSE+=" Apache-2.0 Boost-1.0 ISC LGPL-3 MIT MPL-2.0 Unicode-DFS-2016"
+LICENSE+="
+	Apache-2.0 Boost-1.0 ISC LGPL-3 MIT MPL-2.0 Unicode-DFS-2016 ZLIB
+"
 SLOT="0"
 KEYWORDS="amd64"
 
