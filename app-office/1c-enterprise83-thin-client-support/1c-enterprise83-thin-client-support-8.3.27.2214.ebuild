@@ -2,23 +2,25 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
-EAPI="7"
+EAPI="8"
 
-inherit eutils pax-utils
+inherit pax-utils
 
 DESCRIPTION="Support libs for Native linux thin client of 1C ERP system"
 HOMEPAGE="http://v8.1c.ru/"
 
 SRC_URI="
-	mirror://debian/pool/main/w/webkitgtk/libwebkitgtk-3.0-0_2.4.11-3_amd64.deb
-	mirror://debian/pool/main/w/webkitgtk/libjavascriptcoregtk-3.0-0_2.4.11-3_amd64.deb
-	mirror://debian/pool/main/libw/libwebp/libwebp6_0.6.1-2.1_amd64.deb
-	mirror://debian/pool/main/i/icu/libicu57_57.1-6+deb9u4_amd64.deb
+	mirror://debian/pool/main/w/webkit2gtk/libwebkit2gtk-4.0-37_2.50.6-1~deb12u2_amd64.deb
+	mirror://debian/pool/main/w/webkit2gtk/libjavascriptcoregtk-4.0-18_2.50.6-1~deb12u2_amd64.deb
+	mirror://debian/pool/main/i/icu/libicu72_72.1-3+deb12u1_amd64.deb
+	mirror://debian/pool/main/liba/libavif/libavif15_0.11.1-1+deb12u1_amd64.deb
+	mirror://debian/pool/main/d/dav1d/libdav1d6_1.0.0-2+deb12u1_amd64.deb
+	mirror://debian/pool/main/libg/libgav1/libgav1-1_0.19.0-3+b1_amd64.deb
 "
 
-SLOT=$(ver_cut 1-2)
+SLOT=$(ver_cut 1-4)
 LICENSE="misc"
-#KEYWORDS="amd64"
+KEYWORDS="amd64"
 RESTRICT="strip"
 
 IUSE="+nls"

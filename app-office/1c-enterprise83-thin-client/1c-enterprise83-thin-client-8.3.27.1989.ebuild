@@ -16,7 +16,7 @@ SRC_URI="${MY_PN}-${PV}-thin-client_${MY_PV}_amd64.deb
 	nls? ( ${MY_PN}-${PV}-thin-client-nls_${MY_PV}_amd64.deb )"
 #SRC_URI="${P}.tar.gz"
 
-SLOT=$(ver_cut 1-3)
+SLOT=$(ver_cut 1-4)
 LICENSE="1CEnterprise_en"
 KEYWORDS="amd64"
 RESTRICT="fetch strip"
@@ -27,8 +27,8 @@ RDEPEND="app-arch/dpkg
 	sys-libs/zlib"
 
 DEPEND="${RDEPEND}"
-#RDEPEND="=app-office/1c-enterprise83-thin-client-support-${PV}"
-RDEPEND="net-libs/webkit-gtk:4"
+RDEPEND="=app-office/1c-enterprise83-thin-client-support-${PV}"
+#RDEPEND="net-libs/webkit-gtk:4"
 
 S="${WORKDIR}"
 
