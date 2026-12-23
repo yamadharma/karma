@@ -16,6 +16,10 @@ SRC_URI="
 	mirror://debian/pool/main/liba/libavif/libavif15_0.11.1-1+deb12u1_amd64.deb
 	mirror://debian/pool/main/d/dav1d/libdav1d6_1.0.0-2+deb12u1_amd64.deb
 	mirror://debian/pool/main/libg/libgav1/libgav1-1_0.19.0-3+b1_amd64.deb
+	mirror://debian/pool/main/liby/libyuv/libyuv0_0.0.1991.20261209-1_amd64.deb
+	mirror://debian/pool/main/s/svt-av1/libsvtav1enc1_1.4.1+dfsg-1_amd64.deb
+	mirror://debian/pool/main/a/abseil/libabsl20240722_20240722.0-4_amd64.deb
+	mirror://debian/pool/main/r/rust-rav1e/librav1e0_0.5.1-6_amd64.deb
 "
 
 SLOT=$(ver_cut 1-4)
