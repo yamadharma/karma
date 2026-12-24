@@ -51,3 +51,16 @@ src_install() {
 	# newbin ${FILESDIR}/1cv8c 1cv8c-${PV}
 	# sed -i -e "s/@PV@/${PV}/g" "${D}"/usr/bin/1cv8c-${PV}
 }
+
+pkg_postinst() {
+	mkdir -p -m 755 /etc/cts/cert/ca /etc/cts/cert/tlsca /etc/cts/cert/user /etc/cts/cert/as /etc/cts/cert/crl /etc/cts/cert/res
+	mkdir -p /opt/securitycode/storage/etc
+	cp /etc/cts/libstorage.ini /opt/securitycode/storage/etc/
+	mkdir -p -m 700 /usr/share/polkit-1/rules.d
+	ln -sf /etc/cts/cts.polkit.rules /usr/share/polkit-1/rules.d/cts.rules
+	cp /etc/cts/defconfig1 /etc/cts/cfg
+	for app in cts ctsic ctsreg ctsdiagnostics; do sudo ln -sf /usr/share/cts/bin/$app /usr/local/bin/$app; done
+	mkdir -p /usr/share/autostart /usr/share/gnome/autostart /var/log/cts-sns-checks
+	ln -sf /etc/xdg/autostart/ctsg.desktop /usr/share/autostart/ctsg.desktop
+	ln -sf /etc/xdg/autostart/ctsg.desktop /usr/share/gnome/autostart/ctsg.desktop
+}
