@@ -34,9 +34,10 @@ IUSE="+tpm"
 DEPEND="
 	virtual/libudev
 	acct-group/fido
-	>=dev-libs/libgit2-2.0
 	tpm? ( app-crypt/tpm2-tss )
 "
+#	>=dev-libs/libgit2-2.0
+
 RDEPEND="${DEPEND}"
 BDEPEND=""
 
