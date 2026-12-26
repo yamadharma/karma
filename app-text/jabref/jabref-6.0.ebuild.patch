@@ -1,0 +1,38 @@
+--- /var/db/repos/gentoo/app-text/jabref/jabref-6.0.ebuild	2026-12-19 04:28:19.174790062 +0300
++++ jabref-6.0.ebuild	2026-12-26 16:11:13.577151464 +0300
+@@ -80,7 +80,11 @@ src_compile() {
+ 		-PprojVersionInfo="${PV}--Gentoo"
+ 		-Ptagbuild=true
+ 	)
+-	edo gradle-bin-${GRADLE_PV} "${GRADLE_ARGS[@]}" :jabgui:installDist
++
++	local APP
++	for APP in jabgui jabkit jabls-cli jabsrv-cli; do
++		edo gradle-bin-${GRADLE_PV} "${GRADLE_ARGS[@]}" ":${APP}:installDist"
++	done
+ }
+ 
+ src_install() {
+@@ -89,9 +93,17 @@ src_install() {
+ 	newbin "${FILESDIR}"/jabref-6.sh JabRef
+ 	dosym "JabRef" "/usr/bin/jabref"
+ 
+-	cd jabgui/build/install/jabgui || die
+-	insinto /usr/share/${PN}
+-	doins -r lib
+-	exeinto /usr/share/${PN}/bin
+-	doexe bin/jabgui
++	local APP
++	for APP in jabgui jabkit jabls-cli jabsrv-cli; do
++		cd "${S}"/${APP}/build/install/${APP} || die
++		insinto /usr/share/${PN}/${APP}
++		doins -r lib
++		exeinto /usr/share/${PN}/${APP}/bin
++		doexe bin/${APP}
++	done
++
++	# CLI utils
++	for APP in jabkit jabls-cli jabsrv-cli; do
++		dosym "/usr/share/${PN}/${APP}/bin/${APP}" /usr/bin/"${APP}"
++	done
+ }
