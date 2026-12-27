@@ -32,4 +32,4 @@ if [[ -z ${JAVA_HOME} ]]; then
 fi
 export JAVA_HOME
 
-JABGUI_OPTS="${JABGUI_OPTS} ${JABREF_OPTIONS}" exec /usr/share/jabref/bin/jabgui "$@"
+JABGUI_OPTS="${JABGUI_OPTS} ${JABREF_OPTIONS}" exec /usr/share/jabref/jabgui/bin/jabgui "$@"
