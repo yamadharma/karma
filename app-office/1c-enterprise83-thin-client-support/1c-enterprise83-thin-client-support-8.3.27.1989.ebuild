@@ -20,6 +20,7 @@ SRC_URI="
 	mirror://debian/pool/main/s/svt-av1/libsvtav1enc1_1.4.1+dfsg-1_amd64.deb
 	mirror://debian/pool/main/a/abseil/libabsl20240722_20240722.0-4_amd64.deb
 	mirror://debian/pool/main/r/rust-rav1e/librav1e0_0.5.1-6_amd64.deb
+	mirror://debian/pool/main/libt/libtasn1-6/libtasn1-6_4.21.0-2+b1_amd64.deb
 "
 
 SLOT=$(ver_cut 1-4)
