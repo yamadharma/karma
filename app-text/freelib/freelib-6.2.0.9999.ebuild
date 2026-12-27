@@ -27,8 +27,6 @@ SLOT="0"
 KEYWORDS="amd64"
 IUSE=""
 
-
-
 RDEPEND="
 	dev-qt/qtbase:6
 	dev-qt/qtsvg:6
@@ -39,11 +37,12 @@ RDEPEND="
 	"
 
 DEPEND="${RDEPEND}"
+RESTRICT="network-sandbox"
 
 src_configure() {
 	local mycmakeargs=(
 		-DFREELIB_QT_MAJOR_VERSION=6
-		-DCMAKE_BUILD_TYPE=Release		
+		-DCMAKE_BUILD_TYPE=Release
 	)
 	
 	# cmake_src_configure
